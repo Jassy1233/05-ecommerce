@@ -1,4 +1,4 @@
-import { TopMenu, SideBard } from "@/components"
+import { TopMenu, SideBard, Footer } from "@/components"
 
 export default function ShopLayout({ children }: {
     children: React.ReactNode
@@ -10,6 +10,7 @@ export default function ShopLayout({ children }: {
             <div className="px-0 sm:px-10">
                 {children}
             </div>
+            <Footer />
         </main>
     )
 }
