@@ -1,3 +1,4 @@
+
 import { titleFont } from "@/config/font"
 import Link from "next/link"
 
@@ -7,7 +8,6 @@ export const Footer = () => {
             <Link href={'/'}>
                 <span className={titleFont.className}>Teslo </span>
                 <span>| shop</span>
-                <span>{new Date().getFullYear()}</span>
             </Link>
         </div>
     )

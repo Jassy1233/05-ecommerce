@@ -1,11 +1,29 @@
 import Image from "next/image";
 import { titleFont } from "../../config/font";
-import { ProductGrid, Title } from "@/components";
-import { initialData } from "@/seed/seed";
+import { Pagination, ProductGrid, Title } from "@/components";
+import { getPaginatedProductsWithImages } from "@/actions";
+import { redirect } from "next/navigation";
 
-const products = initialData.products
+interface Props {
+  searchParams:{
+    page?: string;
+  }
+}
 
-export default function HomePage() {
+export default async function HomePage({searchParams}: Props) {
+
+  const params = await searchParams;
+
+  const page = params.page ? parseInt(params.page) : 1
+  
+  const {products, currentPage, totalPages} = await getPaginatedProductsWithImages({page});
+
+  if(products.length === 0){
+    redirect('/')
+  }
+
+  console.log(products.length)
+
   return (
     <>
       <Title
@@ -13,6 +31,7 @@ export default function HomePage() {
       subtitle="Todos los productos"
       className="mb-2"></Title>
       <ProductGrid products={products}/>
+      <Pagination totalPage={totalPages}/>
     </>
   );
 }
