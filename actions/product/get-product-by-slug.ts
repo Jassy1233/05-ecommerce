@@ -1,0 +1,30 @@
+'use server'
+
+import prisma from "@/lib/prisma"
+
+export const getProductBySlug = async (slug: string) => {
+    try {
+        const producto = await prisma.product.findFirst({
+            include:{
+                ProductImage:{
+                    select:{
+                        url: true
+                    }
+                }
+            }, where: {
+                slug: slug
+            }
+        })
+
+        if(!producto) return null
+
+        return {
+            ...producto,
+            images: producto.ProductImage.map(image => image.url)
+        }
+
+    } catch (error) {
+        console.log(error)
+        throw new Error('"Error aal obtener producto por slug')
+    }
+}

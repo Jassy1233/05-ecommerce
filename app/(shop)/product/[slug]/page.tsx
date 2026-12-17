@@ -1,8 +1,8 @@
-import { QuantitySelector, SizeSelector } from "@/components"
+import { getProductBySlug } from "@/actions"
+import { QuantitySelector, SizeSelector, StockLabel } from "@/components"
 import ProductSlideshow from "@/components/product/slideshow/ProductSlideshow"
 import ProductSlideshowMobile from "@/components/product/slideshow/ProductSlideshowMobile"
 import { titleFont } from "@/config/font"
-import { initialData } from "@/seed/seed"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
@@ -24,7 +24,7 @@ export default function({params}: Props){
 
 export async function ProductContent({params}: Props){
     const {slug} = await params
-    const product = initialData.products.find(product => product.slug === slug)
+    const product = await getProductBySlug(slug)
 
     if(!product){
         notFound()
@@ -46,9 +46,7 @@ export async function ProductContent({params}: Props){
             </div>
 
             <div className="col-span-1 px-5 ">
-                <h1 className={`${titleFont.className} antialiased font-bold text-xl`}>
-                    {product.title}
-                </h1>
+                <StockLabel slug={slug}/>
                 <p className="text-lg mb-5">{product.price}</p>
 
                 <SizeSelector 
